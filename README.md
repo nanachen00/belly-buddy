@@ -1,6 +1,7 @@
 # Belly Buddy（政大揪團吃飯）
-Belly Buddy 是以政大學生為情境的揪團吃飯網站。使用者可瀏覽目前的飯局房間、查看餐廳、加入或管理自己的揪團，並透過電子郵件登入。這份程式碼是 [gjc14/nccu-belly-buddies](https://github.com/gjc14/nccu-belly-buddies) 的個人 fork；本 fork 的部署與資料庫應與原專案分開。
-**目前部署網址：** [nccu-belly-buddies.vercel.app](https://nccu-belly-buddies.vercel.app)（登入頁已上線；寄件服務與登入流程仍待配置驗證）。
+Belly Buddy 是以政大學生為情境的揪團吃飯網站。使用者可瀏覽目前的飯局房間、查看餐廳、加入或管理自己的揪團，並透過電子郵件登入。此 repository 是個人 **Private 開發副本**，保留來自 [原團隊專案](https://github.com/gjc14/nccu-belly-buddies) 與[舊公開 fork](https://github.com/nanachen00/nccu-belly-buddies) 的提交歷史；不會修改原團隊 repository。
+
+**開發狀態：** 這份 Private 副本的 `main` 包含功能補齊與穩定性修復；目前未連接 Vercel，也未部署到正式站。[既有公開網址](https://nccu-belly-buddies.vercel.app) 仍屬舊公開 fork 的部署，不能當作此版本的驗收結果。
 
 ## 技術架構
 - React Router v7（TypeScript、Node.js）、Tailwind CSS、shadcn/ui
@@ -10,8 +11,8 @@ Belly Buddy 是以政大學生為情境的揪團吃飯網站。使用者可瀏�
 ## 本機啟動
 需要 Node.js 20 以上、npm，以及**自己控制**的 PostgreSQL 資料庫。不要使用原團隊的連線字串或寄件金鑰。
 ```bash
-git clone https://github.com/nanachen00/nccu-belly-buddies.git
-cd nccu-belly-buddies
+git clone https://github.com/nanachen00/belly-buddy-private.git
+cd belly-buddy-private
 npm ci
 cp .env.example .env
 # 編輯 .env，填入自己的服務設定
@@ -34,7 +35,7 @@ npm run dev
 | `GOOGLE_GENERATIVE_AI_API_KEY`、`OPENAI_API_KEY`、`ANTHROPIC_API_KEY` | 只有使用範本的 AI 功能時才配置自己的金鑰。 |
 可用 `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` 產生 `AUTH_SECRET`。不要把 `.env`、資料庫密碼或金鑰提交到 GitHub。
 ## 獨立部署
-1. 在**自己的 Vercel 帳號／團隊**匯入 `nanachen00/nccu-belly-buddies`，確認 Git repository 指向這個 fork，不要建立到別人的 GitHub 帳號或沿用原團隊專案。
+1. 只有準備重新上線時，才在**自己的 Vercel 帳號／團隊**匯入 `nanachen00/belly-buddy-private`，確認 Git repository 指向自己的 Private 副本，不要沿用原團隊或舊公開 fork 的專案。
 2. 準備自己的 PostgreSQL（例如新的 Neon project），用自己的 `DATABASE_URL` 執行 `npm run db:push`。
 3. 在自己的郵件服務設定並驗證寄件網域或地址，將 `AUTH_EMAIL` 與 `RESEND_API_KEY` 設在 Vercel。一般公開測試需要可寄給測試者的已驗證寄件來源。
 4. 設定 `AUTH_SECRET`、`APP_NAME`、`VITE_BASE_URL` 等環境變數，建置後確認首頁、登入郵件、加入房間等流程。部署完成後再實際測試登入郵件與加入房間。
@@ -85,4 +86,4 @@ psql --set ON_ERROR_STOP=on --file scripts/db/20261204-auth-team-schema.sql
 標記為已處理。飯局日期和時間依台灣時區輸入。
 
 ## 來源與授權
-原專案：[gjc14/nccu-belly-buddies](https://github.com/gjc14/nccu-belly-buddies)。本 fork 保留原始提交歷史與 [LICENSE](LICENSE)；這裡的開發與部署不會修改原始 repository。
+原專案：[gjc14/nccu-belly-buddies](https://github.com/gjc14/nccu-belly-buddies)。本 Private 副本保留原始提交歷史與 [LICENSE](LICENSE)；這裡的開發與部署不會修改原始 repository。
