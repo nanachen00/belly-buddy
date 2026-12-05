@@ -1,7 +1,7 @@
 # Belly Buddy（政大揪團吃飯）
 Belly Buddy 是以政大學生為情境的揪團吃飯網站。使用者可瀏覽目前的飯局房間、查看餐廳、加入或管理自己的揪團，並透過電子郵件登入。此 repository 是從[原團隊專案](https://github.com/gjc14/nccu-belly-buddies) 延伸的個人開發版本，保留原始提交與授權；不會修改原團隊 repository。
 
-**開發狀態：** 這份版本的 `main` 包含功能補齊與穩定性修復；目前未連接 Vercel，也未部署到正式站。[既有公開網址](https://nccu-belly-buddies.vercel.app) 仍屬[舊公開 fork](https://github.com/nanachen00/nccu-belly-buddies) 的部署，不能當作此版本的驗收結果。
+**開發狀態：** 這份版本的 `main` 包含功能補齊與穩定性修復。自己的 Vercel 專案已改接這個 repository；推送到 `main` 會觸發正式部署。[網站網址](https://nccu-belly-buddies.vercel.app)；實際線上版本以 Vercel 的 Production Deployment 提交紀錄為準。
 
 ## 技術架構
 - React Router v7（TypeScript、Node.js）、Tailwind CSS、shadcn/ui
@@ -35,7 +35,7 @@ npm run dev
 | `GOOGLE_GENERATIVE_AI_API_KEY`、`OPENAI_API_KEY`、`ANTHROPIC_API_KEY` | 只有使用範本的 AI 功能時才配置自己的金鑰。 |
 可用 `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` 產生 `AUTH_SECRET`。不要把 `.env`、資料庫密碼或金鑰提交到 GitHub。
 ## 獨立部署
-1. 只有準備重新上線時，才在**自己的 Vercel 帳號／團隊**匯入 `nanachen00/belly-buddy`，確認 Git repository 指向自己的開發版本，不要沿用原團隊或舊公開 fork 的專案。
+1. 在**自己的 Vercel 帳號／團隊**將專案連接 `nanachen00/belly-buddy` 的 `main`，不要連到原團隊或舊公開 fork 的 repository。推送後到 Vercel 的 Deployments 核對新提交為 Ready，正式網址才會更新。
 2. 準備自己的 PostgreSQL（例如新的 Neon project），用自己的 `DATABASE_URL` 執行 `npm run db:push`。
 3. 在自己的郵件服務設定並驗證寄件網域或地址，將 `AUTH_EMAIL` 與 `RESEND_API_KEY` 設在 Vercel。一般公開測試需要可寄給測試者的已驗證寄件來源。
 4. 設定 `AUTH_SECRET`、`APP_NAME`、`VITE_BASE_URL` 等環境變數，建置後確認首頁、登入郵件、加入房間等流程。部署完成後再實際測試登入郵件與加入房間。
